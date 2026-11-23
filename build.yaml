@@ -1,0 +1,14 @@
+# Scope dependency injection and ObjectBox generation to the starter core.
+# Extend these patterns if annotated registrations/models move to another folder.
+targets:
+  $default:
+    builders:
+      injectable_generator:injectable_builder:
+        generate_for:
+          - lib/core/**
+      injectable_generator:injectable_config_builder:
+        generate_for:
+          - lib/core/shared/Functions/setup_service_locators.dart
+      objectbox_generator:resolver:
+        generate_for:
+          - lib/core/local_db/**
